@@ -1,0 +1,9 @@
+name: Monad Electrotech
+description: Sets up the Monad storefront, editable content and private quote inbox. For a new standard installation only.
+type: module
+core_version_requirement: ^11
+dependencies:
+  - drupal:node
+  - drupal:image
+  - drupal:options
+  - drupal:block

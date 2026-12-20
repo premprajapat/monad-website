@@ -1,0 +1,14 @@
+name: Monad Sublime+
+type: theme
+base theme: sublimeplus
+core_version_requirement: ^11
+regions:
+  content: Content
+description: 'Sublime+ for Monad Electrotech. Requires the Monad storefront module.'
+libraries:
+  - monad_plus/brand
+libraries-override:
+  sublimeplus/fontawesome: false
+  sublimeplus/fontawesome-css: false
+  sublimeplus/fonts-sourcecodepro: false
+  sublimeplus/fonts-pt-serif: false

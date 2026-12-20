@@ -1,0 +1,66 @@
+import * as T from 'three';function start(el){
+ let r
+ try{r=new T.WebGLRenderer({antialias:true,alpha:true})}catch{r=canvasRenderer()}
+ el.append(r.domElement)
+ const scene=new T.Scene(), cam=new T.PerspectiveCamera(36,1,.1,80), board=new T.Group()
+ cam.position.z=12;scene.add(board,new T.HemisphereLight(0xffffff,0x6688bb,2))
+ for(let x of [-4,5]){const l=new T.DirectionalLight(x<0?0xaaffff:0xffeedd,3);l.position.set(x,6,x);scene.add(l)}
+ const add=(g,c,x,y,z,m=.3)=>{const a=new T.Mesh(g,new T.MeshStandardMaterial({color:c,metalness:m,roughness:.32}));a.position.set(x,y,z);board.add(a);return a}
+ const box=(x,y,z,w,h,d,c)=>add(new T.BoxGeometry(w,h,d),c,x,y,z)
+ const cyl=(x,y,z,r,h,c)=>add(new T.CylinderGeometry(r,r,h,40),c,x,y,z)
+ box(0,0,0,5.8,.16,3.1,0x006955)
+ const silver=0xc9dbe6,black=0x12202b,gold=0xe9af52
+ for(let s of [-1,1]){
+ for(let t of [-1,1]){
+ cyl(s*2.62,.09,t*1.27,.16,.03,gold);cyl(s*2.62,.11,t*1.27,.1,.03,black)
+ box(s*2.55,.49,t*.43,.69,.8,.84,0x0876dc)
+ cyl(s*2.55,.9,t*.43,.24,.04,silver);box(s*2.55,.93,t*.43,.34,.018,.05,black)
+ box(s*2.9,.44,t*.43,.02,.48,.48,black)
+ }
+ cyl(s*1.68,.78,-.82,.46,1.4,black);cyl(s*1.68,1.49,-.82,.43,.03,silver)
+ box(s*1.68,1.51,-.82,.54,.01,.024,black)
+ box(s*1.68,.19,.58,.7,.22,.78,black)
+ for(let i=0;i<6;i++)for(let j of [-1,1])box(s*1.68+j*.42,.15,.28+i*.12,.21,.12,.058,silver)
+ for(let i=0;i<12;i++){box(i*.18-1,.1,s*1.3,.09,.07,.21,i%3?gold:black);box(i*.18-1,.087,s*.98,.021,.01,.44,0x54b595)}
+ }
+ add(new T.TorusGeometry(.74,.32,10,42),black,0,.5,0).rotation.x=Math.PI/2
+ for(let i=0;i<34;i++){let a=i*Math.PI/17;add(new T.TorusGeometry(.35,.063,7,20),0xf58230,.74*Math.cos(a),.5,.74*Math.sin(a),.56).rotation.y=-a}
+ let x=.89,y=-.49,drag=false,frame
+ const size=()=>{const n=el.clientWidth;r.setPixelRatio(Math.min(devicePixelRatio,2));r.setSize(n,n)}
+ const observer=new ResizeObserver(size);observer.observe(el);size()
+ el.onpointerdown=e=>{drag=true;el.setPointerCapture(e.pointerId)}
+ el.onlostpointercapture=()=>drag=false
+ el.onpointermove=e=>{if(drag){x+=e.movementY*.012;y+=e.movementX*.012}}
+ el.onkeydown=e=>{if(e.key.startsWith('Arrow')){e.preventDefault();x+=e.key==='ArrowUp'?-.2:e.key==='ArrowDown'?.2:0;y+=e.key==='ArrowLeft'?-.2:e.key==='ArrowRight'?.2:0}}
+ const auto=el.closest(".hardware") && !matchMedia("(prefers-reduced-motion: reduce)").matches;let manual=false;el.addEventListener("pointerdown",()=>manual=true);el.addEventListener("keydown",()=>manual=true);function render(){let offset=0;if(auto&&!manual){const rect=el.getBoundingClientRect();offset=Math.round(75*(rect.top+rect.height/2-innerHeight/2)/innerHeight)/75}board.rotation.set(x+offset*.36,y+offset*1.45,0,'XYZ');r.render(scene,cam);frame=requestAnimationFrame(render)}render()
+ return ()=>{cancelAnimationFrame(frame);observer.disconnect();board.children.forEach(a=>{a.geometry.dispose();a.material.dispose()});r.dispose();el.replaceChildren()}
+}
+function canvasRenderer(){
+ const domElement=document.createElement('canvas'),ctx=domElement.getContext('2d')
+ let prev='',n
+ return {domElement,dispose(){},setPixelRatio(){},setSize(w){n=Math.round(w*1.5);domElement.width=domElement.height=n;domElement.style.width='100%';prev=''},
+ render(scene,camera){
+ const group=scene.children[0],key=group.rotation.toArray().join(',')
+ if(prev===key)return
+ prev=key
+ scene.updateMatrixWorld();camera.updateMatrixWorld()
+ const faces=[],light=new T.Vector3(-.4,.7,1).normalize()
+ for(const mesh of group.children){
+ const {index,attributes}=mesh.geometry
+ const pts=Array.from({length:attributes.position.count},(_,i)=>new T.Vector3().fromBufferAttribute(attributes.position,i).applyMatrix4(mesh.matrixWorld))
+ for(let i=0;i<index.count;i+=3){
+ const a=pts[index.array[i]],b=pts[index.array[i+1]],c=pts[index.array[i+2]]
+ const normal=new T.Vector3().subVectors(b,a).cross(new T.Vector3().subVectors(c,a)).normalize()
+ if(normal.z<-.25)continue
+ const color=mesh.material.color.clone().multiplyScalar(.32+Math.max(0,normal.dot(light))*.9)
+ color.addScalar(.19*Math.pow(Math.max(0,normal.z),24))
+ faces.push({a,b,c,z:a.z+b.z+c.z,col:color.getStyle()})
+ }
+ for(const v of pts){v.project(camera);v.x=(1+v.x)*n/2;v.y=(1-v.y)*n/2}
+ }
+ ctx.clearRect(0,0,n,n);ctx.lineWidth=.75
+ faces.sort((a,b)=>a.z-b.z)
+ for(const {a,b,c,col} of faces){ctx.fillStyle=ctx.strokeStyle=col;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.lineTo(c.x,c.y);ctx.closePath();ctx.fill();ctx.stroke()}
+ }}
+}
+document.querySelectorAll(".viewer").forEach(start)

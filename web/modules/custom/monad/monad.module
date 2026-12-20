@@ -1,0 +1,23 @@
+<?php
+function monad_theme() {
+  return ['monad_site'=>['variables'=>['data'=>[], 'view'=>'', 'entry'=>[], 'root'=>'', 'assets'=>'', 'form'=>NULL, 'query'=>'', 'filter'=>'', 'manager'=>FALSE]]];
+}
+
+function monad_form_node_form_alter(&$form, \Drupal\Core\Form\FormStateInterface $state) {
+  if (isset($form['field_me_slug'])) {
+    $form['#validate'][] = 'monad_check_slug';
+  }
+}
+function monad_check_slug(&$form, \Drupal\Core\Form\FormStateInterface $state) {
+  $node = $state->getFormObject()->getEntity();
+  $slug = trim($state->getValue(['field_me_slug', 0, 'value']) ?? '');
+  if (!preg_match('/^[a-z0-9]+(?:-[a-z0-9]+)*$/D', $slug) || $slug === 'dc-dc') {
+    $state->setErrorByName('field_me_slug', t('Use a unique lowercase URL key with letters, numbers and single hyphens. The key dc-dc is reserved.'));
+    return;
+  }
+  $query = \Drupal::entityQuery('node')->accessCheck(FALSE)->condition('type', $node->bundle())->condition('field_me_slug', $slug);
+  if ($node->id()) $query->condition('nid', $node->id(), '<>');
+  if ($query->count()->execute()) {
+    $state->setErrorByName('field_me_slug', t('This URL key is already in use.'));
+  }
+}

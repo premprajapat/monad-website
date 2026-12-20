@@ -1,0 +1,48 @@
+MONAD ELECTROTECH  /  SUBLIME+ BY MORE THAN THEMES
+
+Choose ONE installation path below. Keep the licence folder and this package
+private. The web directory is the only directory intended for the web server.
+
+A. NEW DRUPAL SITE
+Use the enclosed web directory instead of the earlier Monad-Drupal-11.zip.
+1. Follow README.txt steps 1–3 for a fresh English Standard installation.
+2. At /admin/modules enable Monad Electrotech. It installs the supplied Sublime+
+   parent and selects the Monad Sublime+ child theme automatically.
+3. Clear caches at /admin/config/development/performance. Verify under Appearance
+   that Monad Sublime+ is the default. Keep Claro as the administration theme.
+4. Follow README.txt for content editing, review and launch preparation.
+
+B. EARLIER MONAD DRUPAL PACKAGE ALREADY INSTALLED
+Use a staging copy with a database and files backup. Confirm Monad Electrotech
+is enabled and Monad Design is active before switching.
+1. Copy ONLY these two folders to matching paths in your Drupal document root
+   (the folder containing core and sites). Do not replace the database, core,
+   settings, files, or the existing Monad module.
+   web/themes/contrib/sublimeplus
+   web/themes/custom/monad_plus
+2. Clear caches and go to /admin/appearance. Install and set Monad Sublime+
+   as default. Drupal installs the required parent when installing the child.
+3. Under Structure > Block layout for Monad Sublime+, check that Main page
+   content and Messages appear once in Content. Remove duplicate blocks.
+4. Clear caches, check mobile menus, sample product, News and a test enquiry.
+   To roll back, set Monad Design as default again and clear caches.
+
+DESIGN AND UPDATES
+The simple theme installation from sublimeplus-pro_11.2.1.zip supplies the
+parent. Its internal theme info file reports 11.1.0 and supports Drupal 11.
+The child uses the parent's blue palette and local Bootstrap. The page template
+keeps the custom Monad shopping catalogue, nested navigation and quote form.
+The child stylesheet is web/themes/custom/monad_plus/monad.css.
+The storefront template is web/modules/custom/monad/templates/monad-site.html.twig.
+Keep custom edits outside the parent folder. Review parent updates on staging.
+The editable content is managed under /admin/content. The vendor's full demo
+database, sample accounts, extra modules and prebuilt demo pages are excluded.
+This package does not migrate a hosted non-Drupal site or browser-local drafts.
+
+VERIFICATION
+A fresh Drupal 11.5.1 Standard installation was tested locally using PHP 8.4
+and SQLite. The parent theme, child stylesheet and blue palette loaded. HTTP
+checks covered product and news routes, category filtering, search, services,
+contact, user login and anonymous denial for the private inbox. A local quote
+submission succeeded. The initial theme switch was also tested on an existing
+Monad installation. Review layout and host-specific settings before launch.

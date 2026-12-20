@@ -1,0 +1,122 @@
+License agreement
+Copyright (C) 2010-2013 More Than Themes.  
+E. Venizelou 70, Xanthi, 67100, GR
+
+Introduction
+------------
+This theme is comprised of three parts:
+
+(1) The PHP code is licensed under the GPL license as is Drupal itself. 
+    You will find a copy of the license text in the same directory as 
+    this text file. Or you can read it at http://www.gnu.org/licenses/gpl.html.
+
+(2) All other parts of the theme including, but not limited to the 
+    CSS code, images, and design are licensed according to the license purchased.
+
+(3) Third party code, if any, is licensed under its own license. All 
+    third party licenses used in this theme (if any) are located into the 
+    "License" folder of this distribution.                                 
+
+The License - Personal 
+----------------------
+The Personal License grants you, the Purchaser a non-exclusive, non-transferrable 
+right to make use of the work that you acquire (Work).
+
+Your use of the Work, under the License, is subject to the following conditions:
+
+(a) Your use of the Work is limited to a single application.
+(b) Where the Work is an installable software application designed to help 
+    perform singular specific tasks, the use of the Work is limited to a single 
+    concurrent usage. In these cases, the "single application" of the Work is 
+    its installation. An example of Work where the output can be used on many 
+    projects as long as only one copy of the Works is running at any one time is:
+    
+    Creating one website using the Work on a single domain, although the website may 
+    have been previously created on another domain online or offline for testing and
+    configuration purposes. 
+
+(c) You may use the Work alone or you may incorporate the Work into another work 
+    you are creating.
+
+(d) Unless you have our prior written consent, you must not directly or indirectly 
+    license, sub-license, sell or resell or provide for free the Work or offer to 
+    do any of these things. All of these things are referred to as Resale. Please contact 
+    us if you are interested in Reselling, so we can explore the pertinent options. 
+
+(e) You may reproduce the Work:
+
+    * on a website or;
+    * in a printed format or;
+    * in an electronic document such as a PowerPoint presentation or an eBook or;
+    * as part of software you create or;
+    * in a video production.
+
+(f) You may use the Work in a work which you are creating for your own purposes 
+    or for your client who has asked you to create it.
+
+(g) You must not incorporate the Work in a work which is created for Resale by 
+    you or your client. For example, you can not include the Work into another 
+    product such as a theme for sale. 
+
+(h) Notwithstanding the restriction on Resale, if you acquire the Work on behalf 
+    of your client you may recoup from your client the cost of acquiring the Work.
+
+(i) If the whole, or part, of the Work has been created using materials which are 
+    the subject of a GNU General Public License (GPL), your use of the Work 
+    (or part Work) is subject to the specific terms of the GPL in place of the 
+    foregoing conditions (to the extent the GPL applies).
+
+(j) If the whole, or part, of the Work has been created using materials which are 
+    the subject of a 3rd party License, your use of the Work (or part Work) is subject 
+    to the specific terms of the 3rd party License in place of the foregoing conditions.
+
+The License - Pro & Enterprise  
+------------------------------
+The Pro and Enterprise Licenses grant you, the Purchaser a non-exclusive, non-transferrable 
+right to make use of the work that you acquire (Work).
+
+Your use of the Work, under the License, is subject to the following conditions:
+
+(a) You may use the Work for multiple applications.
+(b) Where the Work is an installable software application designed to help 
+    perform singular specific tasks, the term "multiple applications" of the Work refers 
+    to multiple installations. An example of Work where the output can be used on many 
+    projects as long as only one copy of the Works is running at any one time is:
+    
+    Creating multiple websites using the Work on multiple domains for the same or 
+    different clients. 
+
+(c) You may use the Work alone or you may incorporate the Work into another work 
+    you are creating.
+
+(d) Unless you have our prior written consent, you must not directly or indirectly 
+    license, sub-license, sell or resell or provide for free the Work or offer to 
+    do any of these things. For example, you can not include the Work into another 
+    product such as a theme for sale. All of these things are referred to as Resale. 
+    Please contact us if you are interested in Reselling, so we can explore the pertinent options. 
+
+(e) You may reproduce the Work:
+
+    * on a website or;
+    * in a printed format or;
+    * in an electronic document such as a PowerPoint presentation or an eBook or;
+    * as part of software you create or;
+    * in a video production.
+
+(f) You may use the Work in a work which you are creating for your own purposes 
+    or for your client who has asked you to create it.
+
+(g) You must not incorporate the Work in a work which is created for Resale by 
+    you or your client.
+
+(h) Notwithstanding the restriction on Resale, if you acquire the Work on behalf 
+    of your client you may recoup from your client the cost of acquiring the Work.
+
+(i) If the whole, or part, of the Work has been created using materials which are 
+    the subject of a GNU General Public License (GPL), your use of the Work 
+    (or part Work) is subject to the specific terms of the GPL in place of the 
+    foregoing conditions (to the extent the GPL applies).
+
+(j) If the whole, or part, of the Work has been created using materials which are 
+    the subject of a 3rd party License, your use of the Work (or part Work) is subject 
+    to the specific terms of the 3rd party License in place of the foregoing conditions.

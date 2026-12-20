@@ -1,0 +1,171 @@
+[
+  {
+    "kind": "product",
+    "title": "Buck Converter",
+    "slug": "buck",
+    "category": "buck",
+    "summary": "Reduce a higher DC supply voltage to the lower voltage required by a load.",
+    "detail": "A buck converter is a good starting point when your input stays above your target output. It uses a switching circuit and an inductor to transfer energy to the load. The available input range and output current depend on the module.",
+    "applications": "Sensor boards\nEmbedded controllers\nIndustrial control panels",
+    "specs": "Conversion:DC to DC, step-down\nInput:Above target output with sufficient headroom\nOutput:Lower DC voltage\nSelection criteria:Input range, load current and cooling"
+  },
+  {
+    "kind": "product",
+    "title": "Boost Converter",
+    "slug": "boost",
+    "category": "boost",
+    "summary": "Raise a lower DC supply voltage to power a device that needs a higher voltage.",
+    "detail": "A boost converter stores energy in an inductor and releases it at a higher voltage. The source must provide enough current for the load and conversion losses, especially at the lowest input voltage.",
+    "applications": "Battery-powered equipment\nPortable instruments\nAuxiliary power rails",
+    "specs": "Conversion:DC to DC, step-up\nInput:Below target output\nOutput:Higher DC voltage\nSelection criteria:Minimum source voltage, available current and peak load"
+  },
+  {
+    "kind": "product",
+    "title": "Optical Meter Reader",
+    "slug": "optical-meter-reader",
+    "category": "meter",
+    "summary": "Read data from a compatible meter through its optical port.",
+    "detail": "The reader provides an optical link for data collection. Compatibility depends on the meter’s optical interface, communication protocol and the host used to collect readings.",
+    "applications": "Utility meter reading\nField service\nMeter testing",
+    "specs": "Purpose:Meter data collection\nMeter connection:Optical port\nCompatibility:Confirm meter model and protocol\nHost connection:Specify your device and interface"
+  },
+  {
+    "kind": "product",
+    "title": "AC-DC Adapter",
+    "slug": "ac-dc-adapter",
+    "category": "adapter",
+    "summary": "Supply a DC-powered device from an AC outlet.",
+    "detail": "The adapter must match the input requirements printed on your device. Connector dimensions and polarity matter even when two adapters have the same voltage rating.",
+    "applications": "Embedded systems\nMonitoring devices\nDesktop equipment",
+    "specs": "Conversion:AC to DC\nSupply:Confirm local mains and plug type\nOutput:Match device voltage and current needs\nConnector:Specify dimensions and polarity"
+  },
+  {
+    "kind": "news",
+    "title": "Buck or boost? Choosing a DC-DC converter",
+    "slug": "buck-or-boost",
+    "summary": "Start with the full range of your supply voltage, including what happens as a battery discharges.",
+    "detail": "When to step down|If the supply always stays above the voltage your circuit needs, consider a buck converter. A 12 V supply feeding a 5 V controller is a typical example. Check that the converter has enough headroom at the lowest input voltage.\n\nWhen to step up|If the supply stays below the target, a boost converter may fit. For instance, a 3.7 V nominal battery might feed a 5 V device. Check the battery’s full voltage range and available current.\n\nWhat if the ranges overlap?|If the input moves above and below the target, ask about a buck-boost design. These voltages are examples, not Monad product ratings."
+  },
+  {
+    "kind": "news",
+    "title": "Will an optical reader work with your meter?",
+    "slug": "meter-compatibility",
+    "summary": "A matching port is only the first compatibility check.",
+    "detail": "Identify the meter|Record the manufacturer and model number. A clear photo of the optical port can help distinguish similar models.\n\nCheck communication requirements|Find the protocol in the meter documentation. Also check which software and host device will collect the readings.\n\nPrepare your enquiry|Include the model, protocol and host interface. These details help the team identify a compatible reader before you order."
+  },
+  {
+    "kind": "news",
+    "title": "Three checks for an AC-DC adapter",
+    "slug": "adapter-selection",
+    "summary": "Two plugs can look identical and still have different electrical requirements.",
+    "detail": "Read the device label|Look for the DC input voltage and current required by the equipment. The adapter output voltage must match, and the available current must meet the load requirement.\n\nCheck the connector|For a barrel connector, confirm the outer and inner diameters and whether the centre pin is positive or negative.\n\nSpecify the destination|Include the country of use, plug style and local supply requirements in your enquiry. Ask for the exact adapter specifications before ordering."
+  },
+  {
+    "kind": "service",
+    "title": "Consultancy",
+    "slug": "consultancy",
+    "summary": "Discuss circuit choices and design challenges.",
+    "detail": "Share your application, constraints and the problem you’re trying to solve. We can help evaluate component choices and circuit designs."
+  },
+  {
+    "kind": "service",
+    "title": "Customized PCBs",
+    "slug": "custom-pcb",
+    "summary": "Adapt a board to your product and enclosure.",
+    "detail": "Describe the board dimensions, mounting points, connectors and features your product needs. Mention any existing design you’d like to adapt."
+  },
+  {
+    "kind": "service",
+    "title": "PCB Design",
+    "slug": "pcb-design",
+    "summary": "From circuit schematics to board layout.",
+    "detail": "Get help translating a circuit into a PCB layout. Tell us about your schematic, component preferences and routing constraints."
+  },
+  {
+    "kind": "service",
+    "title": "Product Development",
+    "slug": "development",
+    "summary": "From concept to a working prototype.",
+    "detail": "Tell us about your application, design goals and development stage to discuss a custom electronics project."
+  },
+  {
+    "kind": "reasons",
+    "title": "Power selection",
+    "slug": "reasons0",
+    "detail": "Compare buck and boost converters with AC-DC adapters based on your supply and load."
+  },
+  {
+    "kind": "reasons",
+    "title": "A board that fits",
+    "slug": "reasons1",
+    "detail": "Plan the PCB around your enclosure, mounting holes and connector positions."
+  },
+  {
+    "kind": "reasons",
+    "title": "Design advice",
+    "slug": "reasons2",
+    "detail": "Review component choices and circuit layouts with an engineer before committing to a board."
+  },
+  {
+    "kind": "steps",
+    "title": "Share your brief",
+    "slug": "steps0",
+    "detail": "Describe the device, operating conditions and quantities you need."
+  },
+  {
+    "kind": "steps",
+    "title": "Choose an approach",
+    "slug": "steps1",
+    "detail": "Compare a standard product with a custom board for your application."
+  },
+  {
+    "kind": "steps",
+    "title": "Review the proposal",
+    "slug": "steps2",
+    "detail": "Check the scope, technical requirements, pricing and timeline."
+  },
+  {
+    "kind": "steps",
+    "title": "Confirm the design",
+    "slug": "steps3",
+    "detail": "Agree on the specifications and next steps before work begins."
+  },
+  {
+    "kind": "faq",
+    "title": "Which DC-DC converter do I need?",
+    "slug": "faq0",
+    "detail": "A buck converter lowers voltage. A boost converter raises it. Send your input voltage range, target output voltage and load current so we can discuss a suitable option."
+  },
+  {
+    "kind": "faq",
+    "title": "Can I request a custom PCB?",
+    "slug": "faq1",
+    "detail": "Yes. Include the board dimensions, connector locations and any layout restrictions. Mention whether you already have a schematic."
+  },
+  {
+    "kind": "faq",
+    "title": "Will the optical reader work with my meter?",
+    "slug": "faq2",
+    "detail": "Compatibility depends on the optical port and communication protocol. Include the meter manufacturer and model number in your enquiry."
+  },
+  {
+    "kind": "faq",
+    "title": "How do I get pricing and delivery details?",
+    "slug": "faq3",
+    "detail": "Choose a product or service in the quote form. Include your quantity, delivery location and preferred date so the team can assess your request."
+  },
+  {
+    "kind": "page",
+    "title": "Power Electronics,",
+    "slug": "home",
+    "summary": "Embedded Solutions &",
+    "detail": "From DC-DC converters and optical meter readers to AC-DC adapters and custom PCBs, Monad Electrotech designs and supplies electronics for your application."
+  },
+  {
+    "kind": "page",
+    "title": "Monad Electrotech",
+    "slug": "about",
+    "summary": "About us",
+    "detail": "We make buck and boost converters and optical meter readers, and supply AC-DC adapters. For projects that need a custom board, we offer electronics consultancy, PCB design and customization."
+  }
+]

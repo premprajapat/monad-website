@@ -1,0 +1,112 @@
+monad.monad:
+  path: '/monad'
+  defaults:
+    _controller: '\Drupal\monad\Site::build'
+    _title: 'Monad Electrotech'
+    screen: 'monad'
+  requirements:
+    _permission: 'access content'
+monad.products:
+  path: '/products'
+  defaults:
+    _controller: '\Drupal\monad\Site::build'
+    _title: 'Monad Electrotech'
+    screen: 'products'
+  requirements:
+    _permission: 'access content'
+monad.products_dc-dc:
+  path: '/products/dc-dc'
+  defaults:
+    _controller: '\Drupal\monad\Site::build'
+    _title: 'Monad Electrotech'
+    screen: 'products_dc-dc'
+  requirements:
+    _permission: 'access content'
+monad.products_dc-dc_buck:
+  path: '/products/dc-dc/buck'
+  defaults:
+    _controller: '\Drupal\monad\Site::build'
+    _title: 'Monad Electrotech'
+    screen: 'products_dc-dc_buck'
+  requirements:
+    _permission: 'access content'
+monad.products_dc-dc_boost:
+  path: '/products/dc-dc/boost'
+  defaults:
+    _controller: '\Drupal\monad\Site::build'
+    _title: 'Monad Electrotech'
+    screen: 'products_dc-dc_boost'
+  requirements:
+    _permission: 'access content'
+monad.products_item:
+  path: '/products/{slug}'
+  defaults:
+    _controller: '\Drupal\monad\Site::build'
+    _title: 'Monad Electrotech'
+    screen: 'products_item'
+  requirements:
+    _permission: 'access content'
+monad.services:
+  path: '/services'
+  defaults:
+    _controller: '\Drupal\monad\Site::build'
+    _title: 'Monad Electrotech'
+    screen: 'services'
+  requirements:
+    _permission: 'access content'
+monad.services_item:
+  path: '/services/{slug}'
+  defaults:
+    _controller: '\Drupal\monad\Site::build'
+    _title: 'Monad Electrotech'
+    screen: 'services_item'
+  requirements:
+    _permission: 'access content'
+monad.news:
+  path: '/news'
+  defaults:
+    _controller: '\Drupal\monad\Site::build'
+    _title: 'Monad Electrotech'
+    screen: 'news'
+  requirements:
+    _permission: 'access content'
+monad.news_item:
+  path: '/news/{slug}'
+  defaults:
+    _controller: '\Drupal\monad\Site::build'
+    _title: 'Monad Electrotech'
+    screen: 'news_item'
+  requirements:
+    _permission: 'access content'
+monad.about:
+  path: '/about'
+  defaults:
+    _controller: '\Drupal\monad\Site::build'
+    _title: 'Monad Electrotech'
+    screen: 'about'
+  requirements:
+    _permission: 'access content'
+monad.contact:
+  path: '/contact'
+  defaults:
+    _controller: '\Drupal\monad\Site::build'
+    _title: 'Monad Electrotech'
+    screen: 'contact'
+  requirements:
+    _permission: 'access content'
+monad.find:
+  path: '/find'
+  defaults:
+    _controller: '\Drupal\monad\Site::build'
+    _title: 'Monad Electrotech'
+    screen: 'find'
+  requirements:
+    _permission: 'access content'
+monad.admin_content_monad-quotes:
+  path: '/admin/content/monad-quotes'
+  defaults:
+    _controller: '\Drupal\monad\Site::build'
+    _title: 'Monad Electrotech'
+    screen: 'admin_content_monad-quotes'
+  requirements:
+    _permission: 'administer site configuration'

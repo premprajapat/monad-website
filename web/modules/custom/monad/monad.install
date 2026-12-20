@@ -1,0 +1,51 @@
+<?php
+use Drupal\node\Entity\NodeType;
+use Drupal\node\Entity\Node;
+use Drupal\field\Entity\FieldStorageConfig;
+use Drupal\field\Entity\FieldConfig;
+use Drupal\block\Entity\Block;
+function monad_schema(){
+  $s=['type'=>'varchar','length'=>255,'not null'=>TRUE];
+  return ['monad_quotes'=>['fields'=>['id'=>['type'=>'serial','not null'=>TRUE],'created'=>['type'=>'int','not null'=>TRUE],'name'=>$s,'email'=>$s,'topic'=>$s,'details'=>['type'=>'text','size'=>'big','not null'=>TRUE]],'primary key'=>['id']]];
+}
+function monad_install(){
+  $types=['product'=>'Product','news'=>'News article','service'=>'Service','faq'=>'FAQ','reasons'=>'Why choose us','steps'=>'Project step','client'=>'Client','page'=>'Landing content'];
+  foreach($types as $key=>$label){
+    $bundle='monad_'.$key;
+    NodeType::create(['type'=>$bundle,'name'=>'Monad · '.$label,'new_revision'=>TRUE])->save();
+    $fields=['slug'=>'URL key','detail'=>'Description'];
+    if(in_array($key,['product','news','page','service'])) $fields['summary']='Short introduction';
+    if(in_array($key,['product','news','client','page','service'])) $fields['image']='Image';
+    if($key==='product') $fields+=['category'=>'Category','applications'=>'Applications','specs'=>'Technical details'];
+    $form=\Drupal::service('entity_display.repository')->getFormDisplay('node',$bundle);
+    $display=\Drupal::service('entity_display.repository')->getViewDisplay('node',$bundle);
+    $weight=1;
+    foreach($fields as $k=>$name){
+      $field='field_me_'.$k;
+      $type=match($k){'slug'=>'string','category'=>'list_string','image'=>'image',default=>'string_long'};
+      $settings=match($k){'category'=>['allowed_values'=>['buck'=>'Buck converter','boost'=>'Boost converter','meter'=>'Optical meter reader','adapter'=>'AC-DC adapter']], 'slug'=>['max_length'=>80],default=>[]};
+      if(!FieldStorageConfig::loadByName('node',$field)) FieldStorageConfig::create(['entity_type'=>'node','field_name'=>$field,'type'=>$type,'settings'=>$settings])->save();
+      $desc=match($k){'slug'=>'Unique lowercase letters, numbers and hyphens. Keep existing keys for linked pages.','specs'=>'One Label:Value per line.','applications'=>'One application per line.','detail'=>$key==='news'?'Separate sections by blank lines. Use Heading|Paragraph for each section.':'',default=>''};
+      FieldConfig::create(['entity_type'=>'node','field_name'=>$field,'bundle'=>$bundle,'label'=>$name,'description'=>$desc,'required'=>in_array($k,['slug','category'])])->save();
+      $form->setComponent($field,['weight'=>$weight]);
+      if($k!=='slug')$display->setComponent($field,['weight'=>$weight,'label'=>'hidden']);
+      $weight++;
+    }
+    $form->save();$display->save();
+  }
+  foreach(json_decode(file_get_contents(__DIR__.'/seed.json'),TRUE) as $row){
+    $values=['type'=>'monad_'.$row['kind'],'title'=>$row['title'],'uid'=>1,'status'=>1];
+    unset($row['kind'],$row['title']);
+    foreach($row as $k=>$v)$values['field_me_'.$k]=$v;
+    Node::create($values)->save();
+  }
+  \Drupal::service('theme_installer')->install(['monad_plus']);
+  \Drupal::configFactory()->getEditable('system.theme')->set('default','monad_plus')->save();
+  foreach(Block::loadMultiple() as $block){
+    if($block->getTheme()==='monad_plus' && !in_array($block->id(),['monad_plus_system_main_block','monad_plus_system_messages_block'])) $block->delete();
+  }
+  foreach(['system_messages_block','system_main_block'] as $i=>$plugin){
+    if(!Block::load('monad_plus_'.$plugin))Block::create(['id'=>'monad_plus_'.$plugin,'theme'=>'monad_plus','plugin'=>$plugin,'region'=>'content','weight'=>$i,'settings'=>['label_display'=>FALSE]])->save();
+  }
+  \Drupal::configFactory()->getEditable('system.site')->set('page.front','/monad')->set('name','Monad Electrotech')->save();
+}

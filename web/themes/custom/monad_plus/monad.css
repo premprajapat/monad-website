@@ -1,0 +1,28 @@
+/* Load the purchased theme's blue palette, then align the Monad storefront. */
+#home {font-family:Outfit,system-ui,sans-serif;line-height:1.35;color:#0b1741;--mt-color-primary:#3759ed;--mt-color-accent:#3759ed}
+#home :is(h1,h2,h3,h4,p,a,button,input,select,textarea,summary){font-family:inherit;text-transform:none}
+#home :is(h1,h2,h3,h4){font-weight:700;color:inherit;padding:0}
+#home p {padding:0}
+#home a:not(.btn){color:inherit;text-decoration:none}
+#home a.btn,#home button.btn{color:white;display:inline-flex;align-items:center;justify-content:center;line-height:1.25}
+#home .row{margin-inline:auto;flex-wrap:nowrap;--bs-gutter-x:0;--bs-gutter-y:0}
+#home .row>*{width:auto;max-width:100%;padding-inline:0;flex-shrink:1}
+#home .row>.quote{padding:13px 21px}
+#home .row>.toggle{padding:8px}
+#home .row>.btn{padding:13px 21px}
+#home .row>.logo{flex-shrink:0}
+#home header,#home footer,#home .hero,#home #services,#home .showroom,#home #contact{color:#fff}
+#home header nav details{margin:0;border:0;background:none;overflow:visible}
+#home header summary {border:0;background:none;color:inherit;line-height:1.35}
+#home .dropdown{color:#10234a;display:block;position:absolute;z-index:20}
+#home .dropdown a:hover,#home .filters a:hover,#home .filters a[aria-current=page]{color:white;background:var(--accent)}
+#home .hero .copy em{font-style:normal;color:transparent}
+#home .stage,#home .cta:before,#home .pic,#home .logo i{background-repeat:no-repeat}
+#home #services .tile,#home #services .tile p{color:#eff5ff}
+#home .tile{display:block}
+#home .links a:hover,#home header nav>a:hover{color:#79caff}
+#home #contact form input:not([type=hidden]),#home #contact form select,#home #contact form textarea{border-radius:8px;background:#102549;color:white;border:1px solid #6380ab;padding:12px;width:100%}
+#home #contact form input[type=submit]{background:linear-gradient(120deg,#3761ff,#7752f6);cursor:pointer}
+#home .story #faq summary{white-space:normal}
+@media(max-width:1000px){#home .dropdown{position:static}#home .row>.quote{padding:10px}#home .row>.toggle{display:flex}}
+@media(max-width:480px){#home .row>.quote{padding:10px 6px;font-size:12px}#home header .row{gap:6px}}

@@ -1,0 +1,52 @@
+{% macro card(a,root,assets) %}
+{% set folder = a.kind == 'product' ? 'products' : (a.kind == 'news' ? 'news' : 'services') %}
+<a class="tile" href="{{root}}{{folder}}/{{a.slug}}">
+{% if a.kind != 'service' or a.image %}
+<div class="photo">{% if a.image %}<img src="{{a.image}}" alt="{{a.title}}">{% elseif a.category in ['meter','adapter'] or a.slug in ['meter-compatibility','adapter-selection'] %}<span class="pic {{a.category=='meter' or a.slug=='meter-compatibility'?'pic1':'pic2'}}"></span>{% else %}<img src="{{assets}}p1.webp" alt="DC-DC converter">{% endif %}</div>
+{% endif %}<h3>{{a.title}} ↗</h3><p>{{a.summary}}</p></a>
+{% endmacro %}
+{% import _self as ui %}
+{% set home=view=='monad' %}{% set h=data.page.home %}
+{% set menu={'products':'Products','services':'Services','news':'News','about':'About Us','contact':'Contact'} %}
+<main id="home" style="--accent:#3761ff;--bg:#0b1734">
+<header><div class="wrap row"><a class="logo" href="{{root}}"><i></i><span>Monad<br>Electrotech</span></a>
+<nav><a href="{{root}}" class="{{home?'active':''}}">Home</a>
+{% for link,label in menu %}
+{% if link in ['products','services'] %}<details class="group"><summary>{{label}} ⌄</summary><div class="dropdown">
+{% if link=='products' %}<details><summary>DC-DC Converters ⌄</summary><div class="subgroups"><a href="{{root}}products/dc-dc/buck">Buck Converters</a><a href="{{root}}products/dc-dc/boost">Boost Converters</a><a href="{{root}}products/dc-dc">All DC-DC converters</a></div></details>
+{% for a in data.product %}{% if a.category not in ['buck','boost'] %}<a href="{{root}}products/{{a.slug}}">{{a.title}}</a>{% endif %}{% endfor %}
+{% else %}{% for a in data.service %}<a href="{{root}}services/{{a.slug}}">{{a.title}}</a>{% endfor %}{% endif %}
+<a href="{{root}}{{link}}">View all {{link}} →</a></div></details>
+{% else %}<a href="{{root}}{{link}}">{{label}}</a>{% endif %}{% endfor %}</nav>
+<a href="{{root}}find" aria-label="Search" class="search">⚲</a><a class="quote btn" href="{{root}}contact">Get a Quote →</a><button class="toggle" aria-label="Menu" aria-expanded="false">☰</button></div></header>
+{% if manager %}<div class="controls admin"><a href="{{root}}admin/content">Manage content</a><a href="{{root}}node/add">Add content</a><a href="{{root}}admin/content/monad-quotes">Quote inbox</a>{% if entry %}<a href="{{root}}node/{{entry.nid}}/edit">Edit this page</a>{% endif %}</div>{% endif %}
+{% if home %}
+<div class="hero"><div class="wrap"><div class="copy"><b>Electronics products | Engineering services</b><h1>{{h.title}}<br><em>{{h.summary}}</em><br>PCB Services</h1><h4>Design · Develop · Manufacture</h4><p>{{h.detail}}</p><div class="actions"><a class="btn" href="{{root}}products">Explore Products →</a><a class="btn outline" href="{{root}}services">Our Services</a></div></div>
+<div class="stage">{% if h.image %}<img src="{{h.image}}" alt="Monad products">{% endif %}<a class="spot s0" aria-label="DC-DC converters" href="{{root}}products/dc-dc"></a><a class="spot s1" aria-label="Optical meter reader" href="{{root}}products/optical-meter-reader"></a><a class="spot s2" aria-label="AC-DC adapter" href="{{root}}products/ac-dc-adapter"></a></div></div></div>
+<div class="strip">{% for s in data.service %}<a href="{{root}}services/{{s.slug}}"><span>{{s.title}}</span></a>{% endfor %}<a href="{{root}}contact">Support</a></div>
+<div class="panels"><section id="products"><div class="heading"><h2>Our Products</h2><a href="{{root}}products">View all →</a></div><div class="grid"><a class="tile" href="{{root}}products/dc-dc"><div class="photo"><img src="{{assets}}p1.webp" alt="Converter"></div><h3>DC-DC Converters ↗</h3><p>Step up or step down a DC voltage.</p></a>{% for a in data.product %}{% if a.category not in ['buck','boost'] %}{{ui.card(a,root,assets)}}{% endif %}{% endfor %}</div></section>
+<section id="services"><div class="heading"><h2>Our Services</h2><a href="{{root}}services">View all →</a></div><div class="grid">{% for a in data.service %}{{ui.card(a,root,assets)}}{% endfor %}</div></section></div>
+{% endif %}
+{% if home or entry.category in ['buck','boost'] %}
+<div class="story"><section class="showroom"><div class="typeback">DC–DC</div><div class="wrap duo"><div class="words"><b>Interactive product view</b><h2>See the converter up close.</h2><p>Drag the board to inspect the inductor, capacitors and terminals.</p><a class="btn" href="{{root}}products/dc-dc">Explore converters →</a></div><div class="hardware"><div class="viewer" tabindex="0" aria-label="Rotate the board with arrow keys"></div><small>Drag or use arrow keys · Illustrative model</small></div></div></section></div>
+{% endif %}
+{% if view=='about' %}<section class="wrap"><b>About us</b><h1>{{data.page.about.title}}</h1><p>{{data.page.about.detail}}</p></section>{% endif %}
+{% if home or view=='about' %}
+<div class="story"><section id="why"><div class="wrap duo"><div class="bench"><img src="{{data.page.about.image ?: assets ~ 'lab.webp'}}" alt="Electronics workbench"></div><div class="words"><b>Why choose us</b><h2>Why choose Monad?</h2>{% for a in data.reasons %}<article><span>0{{loop.index}}</span><div><h3>{{a.title}}</h3><p>{{a.detail}}</p></div></article>{% endfor %}</div></div></section>
+<section id="clients"><div class="wrap"><b>Our clients</b><h2>Who we work with</h2><div class="marks">{% for a in data.client %}<div>{% if a.image %}<img src="{{a.image}}" alt="">{% endif %}{{a.title}}</div>{% else %}{% for t in ['Metering teams','Industrial automation teams','Device manufacturers','Hardware developers'] %}<div>{{t}}</div>{% endfor %}{% endfor %}</div></div></section>
+<section id="process"><div class="wrap"><b>How it works</b><h2>From enquiry to design</h2><div class="steps">{% for a in data.steps %}<article><span>0{{loop.index}}</span><h3>{{a.title}}</h3><p>{{a.detail}}</p></article>{% endfor %}</div></div></section>
+<section id="faq"><div class="wrap"><h2>Common questions</h2><div>{% for a in data.faq %}<details><summary>{{a.title}} +</summary><p>{{a.detail}}</p></details>{% endfor %}</div></div></section></div>{% endif %}
+{% if view in ['products','news','services','find'] or home %}
+<section class="store wrap"><h2>{{home or view=='news'?'Product news & guides':(view=='find'?'Search':(filter?filter|capitalize ~ ' converters':menu[view]))}}</h2>
+{% if view=='products' %}<div class="filters">{% for url,label in {'products':'All products','products/dc-dc':'DC-DC','products/dc-dc/buck':'Buck','products/dc-dc/boost':'Boost'} %}<a href="{{root}}{{url}}">{{label}}</a>{% endfor %}</div>{% endif %}
+{% if view=='find' %}<form action="{{root}}find"><input type="search" name="q" value="{{query}}" aria-label="Search"><button>Search</button></form>{% endif %}
+{% set count=0 %}<div class="articlegrid">{% for kind in (home or view=='news'?['news']:(view=='find'?['product','news','service']:(view=='products'?['product']:['service']))) %}{% for a in data[kind] %}
+{% if (not filter or filter==a.category or (filter=='dc' and a.category in ['buck','boost'])) and (not query or query|lower in (a.title ~ ' ' ~ a.summary ~ ' ' ~ a.detail ~ ' ' ~ a.category ~ (a.category=='meter'?' OMR':''))|lower) %}{{ui.card(a,root,assets)}}{% set count=count+1 %}{% endif %}{% endfor %}{% endfor %}</div>{% if not count %}<p>No matches found.</p>{% endif %}</section>{% endif %}
+{% if entry %}<section class="store wrap"><a href="{{root}}{{entry.kind=='news'?'news':entry.kind ~ 's'}}">← Back to {{entry.kind=='news'?'news':entry.kind ~ 's'}}</a>
+<div class="productview">{% if entry.image or entry.kind!='service' %}<div class="photo">{% if entry.image %}<img src="{{entry.image}}" alt="{{entry.title}}">{% elseif entry.category in ['meter','adapter'] %}<span class="pic {{entry.category=='meter'?'pic1':'pic2'}}"></span>{% else %}<img src="{{assets}}{{entry.kind=='news'?'lab':'p1'}}.webp" alt="Electronics">{% endif %}<small>Illustrative image</small></div>{% endif %}
+<div><b>{{entry.kind}}</b><h1>{{entry.title}}</h1><p>{{entry.summary}}</p>{% if entry.kind!='news' %}<a class="btn" href="{{root}}contact?topic={{entry.slug}}">Request a quote →</a>{% endif %}</div></div>
+{% if entry.kind=='news' %}<div class="reading">{% for part in entry.detail|replace({"\r":""})|split("\n\n") %}{% set pair=part|split('|',2) %}{% if pair|length>1 %}<h3>{{pair[0]}}</h3><p>{{pair[1]}}</p>{% else %}<p>{{part}}</p>{% endif %}{% endfor %}<a class="btn" href="{{root}}products">Browse products →</a></div>
+{% else %}<div class="productview info"><div><h3>Overview</h3><p>{{entry.detail}}</p>{% if entry.applications %}<h3>Typical applications</h3><ul>{% for t in entry.applications|split("\n") %}<li>{{t}}</li>{% endfor %}</ul>{% endif %}</div>
+{% if entry.specs %}<div><h3>Technical details</h3><dl>{% for line in entry.specs|split("\n") %}{% set pair=line|split(':',2) %}<div><dt>{{pair[0]}}</dt><dd>{{pair[1]}}</dd></div>{% endfor %}</dl></div>{% endif %}</div>{% endif %}</section>{% endif %}
+{% if view=='contact' %}<section id="contact"><div class="wrap split"><div><b>Contact us</b><h2>Request a quote</h2><p>Include quantities, technical requirements and your preferred timeline.</p></div>{{form}}</div></section>{% else %}<section id="contact" class="cta"><div class="wrap row"><h2>Have a project in mind?</h2><a class="btn" href="{{root}}contact">Get in touch →</a></div></section>{% endif %}
+<footer><div class="wrap links"><a class="logo" href="{{root}}"><i></i>Monad<br>Electrotech</a><div>{% for link,label in menu %}<a href="{{root}}{{link}}">{{label}}</a>{% endfor %}</div><div><a href="{{root}}#why">Why choose us</a><a href="{{root}}#clients">Our clients</a><a href="{{root}}#process">How it works</a></div><div><a href="{{root}}#faq">FAQs</a><a href="{{root}}user/login">Staff login</a><a href="#home">Back to top ↑</a></div></div></footer></main>

@@ -1,0 +1,9 @@
+site:
+  css:
+    theme:
+      assets/site.css: {}
+  js:
+    assets/site.js: {}
+model:
+  js:
+    assets/model.js: { minified: true, preprocess: false }

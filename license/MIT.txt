@@ -1,0 +1,3 @@
+YoxView jQuery image viewer plugin is distributed under the MIT License
+
+http://www.opensource.org/licenses/mit-license.php

@@ -1,0 +1,34 @@
+@PRODUCT-NAME@ comes bundled with a number of resources, the licenses of which are detailed below. 
+
+---------------------------------------------------------------------------------------------
+
+SIL Open Font License (OFL) (http://scripts.sil.org/cms/scripts/page.php?site_id=nrsi&id=OFL)
+
+* Font Awesome – http://fortawesome.github.io/Font-Awesome/license/
+
+---------------------------------------------------------------------------------------------
+
+MIT (http://opensource.org/licenses/MIT)
+
+* Bootstrap Framework – https://github.com/twbs/bootstrap/blob/master/LICENSE
+* jQuery Magnific popup - https://github.com/dimsemenov/Magnific-Popup/blob/master/LICENSE
+* Animate CSS - https://github.com/daneden/animate.css
+
+---------------------------------------------------------------------------------------------
+
+GPL-2.0 (http://www.gnu.org/licenses/gpl-2.0.html)
+
+* Flexslider - https://github.com/woothemes/FlexSlider
+
+---------------------------------------------------------------------------------------------
+
+A Regular License to use the included Slider Revolution Responsive jQuery Plugin (worth $14.00) is provided, as part of our Extended License scheme for the plugin.
+Licensee: More than Themes
+
+---------------------------------------------------------------------------------------------
+
+A license to use the included Isotope v2 Library is provided, as part of our Developer License scheme for the plugin. 
+
+As clarified in the license scheme possessed by More than Themes:
+"Users do not need to purchase their own commercial license for the software, so long as they are not acting as Developers, developing their own commercial applications with the Software."
+

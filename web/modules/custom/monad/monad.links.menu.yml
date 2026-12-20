@@ -1,0 +1,4 @@
+monad.inbox:
+  title: 'Quote enquiries'
+  route_name: monad.admin_content_monad-quotes
+  parent: system.admin_content

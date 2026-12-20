@@ -1,0 +1,6 @@
+name: Monad Design
+type: theme
+base theme: false
+core_version_requirement: ^11
+regions:
+  content: Content
