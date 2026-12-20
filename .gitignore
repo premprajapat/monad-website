@@ -1,0 +1,12 @@
+/web/core/
+/web/vendor/
+/web/themes/contrib/sublimeplus/
+/web/sites/*/files/
+/web/sites/*/settings*.php
+/web/sites/*/services.yml
+/private/
+.env
+.env.*
+auth.json
+*.sql
+*.sql.gz
